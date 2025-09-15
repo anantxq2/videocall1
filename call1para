@@ -1,182 +1,25 @@
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Video Call Clickbait Box</title>
-
 <style>
-/* Box Design */
-#video-call-box {
-  background: linear-gradient(145deg, #25D366, #1da851);
-  padding: 10px;
-  border-radius: 10px;
-  text-align: center;
-  width: 300px;
-  height: 280px;
-  font-family: sans-serif;
-  box-sizing: border-box;
-  border: 3px solid transparent;
-  background-clip: padding-box;
-  position: relative;
-  box-shadow: 0px 5px 20px rgba(0,0,0,0.2);
-  margin: 20px auto;
-}
-
-/* Moving rainbow border */
-#video-call-box::before {
-  content: "";
-  position: absolute;
-  top: -3px;
-  left: -3px;
-  right: -3px;
-  bottom: -3px;
-  border-radius: 10px;
-  background: linear-gradient(45deg, #ff0057, #ff7b00, #ffce00, #25D366);
-  z-index: -1;
-  background-size: 300% 300%;
-  animation: borderMove 4s linear infinite;
-}
-@keyframes borderMove {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
-}
-
-/* Profile image glow */
-#video-call-box .profile-wrapper {
-  margin-top: 5px;
-  display: inline-block;
-  padding: 3px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #ff0077, #ffce00);
-  animation: glow 1.5s ease-in-out infinite alternate;
-}
-@keyframes glow {
-  from { box-shadow: 0 0 10px rgba(255,0,119,0.6); }
-  to { box-shadow: 0 0 20px rgba(255,206,0,0.9); }
-}
-
-#video-call-box #profile-img {
-  width: 100px;
-  height: 100px;
-  border-radius: 50%;
-  border: 1px solid white;
-  object-fit: cover;
-}
-
-#video-call-box #profile-name {
-  margin: 10px 0 5px;
-  font-size: 20px;
-  color: white;
-  font-weight: bold;
-}
-
-/* Button pulse */
-#video-call-box button {
-  background-color: white;
-  color: #25D366;
-  padding: 8px 16px;
-  border: none;
-  border-radius: 6px;
-  font-weight: bold;
-  cursor: pointer;
-  font-size: 14px;
-  margin-top: 8px;
-  animation: pulse 1.2s infinite;
-}
-@keyframes pulse {
-  0% { transform: scale(1); box-shadow: 0 0 0 rgba(255,255,255,0.7); }
-  70% { transform: scale(1.08); box-shadow: 0 0 15px rgba(255,255,255,0.9); }
-  100% { transform: scale(1); box-shadow: 0 0 0 rgba(255,255,255,0); }
-}
-
-#video-call-box #countdown-text {
-  margin-top: 10px;
-  font-size: 16px;
-  color: white;
-  font-weight: 500;
-}
-
-/* Hide on desktop */
-#video-call-box { display: none; }
-/* Show only on mobile */
-@media (max-width: 768px) {
-  #video-call-box { display: block; }
-}
+#video-call-box{display:none;width:300px;height:280px;margin:20px auto;padding:10px;text-align:center;border-radius:10px;font-family:sans-serif;box-sizing:border-box;border:3px solid transparent;background:linear-gradient(145deg,#25D366,#1da851);background-clip:padding-box;position:relative;box-shadow:0 5px 20px rgba(0,0,0,.2)}
+#video-call-box::before{content:"";position:absolute;top:-3px;left:-3px;right:-3px;bottom:-3px;border-radius:10px;background:linear-gradient(45deg,#f05,#f70,#fc0,#25D366);z-index:-1;background-size:300% 300%;animation:bM 4s linear infinite}
+@keyframes bM{0%{background-position:0 50%}50%{background-position:100% 50%}100%{background-position:0 50%}}
+.profile-wrapper{margin-top:5px;display:inline-block;padding:3px;border-radius:50%;background:linear-gradient(135deg,#f07,#fc0);animation:g 1.5s ease-in-out infinite alternate}
+@keyframes g{from{box-shadow:0 0 10px rgba(255,0,119,.6)}to{box-shadow:0 0 20px rgba(255,206,0,.9)}}
+#profile-img{width:100px;height:100px;border-radius:50%;border:1px solid #fff;object-fit:cover}
+#profile-name{margin:10px 0 5px;font-size:20px;color:#fff;font-weight:bold}
+button{background:#fff;color:#25D366;padding:8px 16px;border:none;border-radius:6px;font-weight:bold;font-size:14px;margin-top:8px;cursor:pointer;animation:p 1.2s infinite}
+@keyframes p{0%{transform:scale(1);box-shadow:0 0 0 rgba(255,255,255,.7)}70%{transform:scale(1.08);box-shadow:0 0 15px rgba(255,255,255,.9)}100%{transform:scale(1);box-shadow:0 0 0 rgba(255,255,255,0)}}
+#countdown-text{margin-top:10px;font-size:16px;color:#fff;font-weight:500}
+@media(max-width:768px){#video-call-box{display:block}}
 </style>
 
-<div id="video-call-box">
-  <div class="profile-wrapper">
-    <img id="profile-img" src="" alt="Profile DP">
-  </div>
-  <h2 id="profile-name">Loading...</h2>
-  <button onclick="startCountdown()">📞 Start Video Call</button>
-  <p id="countdown-text"></p>
-</div>
+<div id="video-call-box"><div class="profile-wrapper"><img id="profile-img" src=""></div><h2 id="profile-name">Loading...</h2><button onclick="startCountdown()">📞 Start Video Call</button><p id="countdown-text"></p></div>
 
 <script>
-// ✅ Names
-const names = [
-  "Neha Rani",
-  "Swati Bhabhi",
-  "Pooja ji",
-  "Anjali Sharma",
-  "Riya Patel"
-];
-
-// ✅ Photos
-const images = [
-  "https://i.postimg.cc/mknNpBtc/photo-2025-09-15-09-44-31.jpg",
-  "https://i.postimg.cc/nzhGyDfm/41a20dabc1c45dc2021c4d18c1b2254b.jpg",
-  "https://i.postimg.cc/BZ7gncMq/photo-2025-09-15-09-44-29.jpg",
-  "https://i.postimg.cc/8PFbJJ0L/photo-2025-09-15-09-44-27.jpg",
-  "https://onlinechat.live/wp-content/uploads/2025/08/dde3064880adfb3b1d92ce8041acafae.jpg",
-  "https://onlinechat.live/wp-content/uploads/2025/08/8d008b1c8951b2da29188d5a9ba222b8.jpg",
-  "https://i.postimg.cc/8z8q93hL/daa4cd9f0cefc04b7dea0dfc29b1f378.jpg"
-];
-
-// ✅ Redirect URLs
-const links = [
-  "https://a.com",
-  "https://s.com",
-  "https://d.com",
-  "https://f.com",
-  "https://g.com",
-  "https://h.com"
-];
-
-const profileImg = document.getElementById("profile-img");
-const profileName = document.getElementById("profile-name");
-const countdownText = document.getElementById("countdown-text");
-
-// Random profile set
-function setRandomProfile() {
-  const randomName = names[Math.floor(Math.random() * names.length)];
-  const randomImg = images[Math.floor(Math.random() * images.length)];
-  profileName.textContent = randomName;
-  profileImg.src = randomImg;
-}
-
-// Countdown + redirect
-function startCountdown() {
-  setRandomProfile();
-  let seconds = 10;
-  countdownText.innerHTML = "Redirecting in " + seconds + "s...";
-  const randomLink = links[Math.floor(Math.random() * links.length)];
-  const timer = setInterval(() => {
-    seconds--;
-    if (seconds > 0) {
-      countdownText.innerHTML = "Redirecting in " + seconds + "s...";
-    } else {
-      clearInterval(timer);
-      countdownText.innerHTML = "Redirecting now...";
-      window.location.href = randomLink;
-    }
-  }, 1000);
-}
-
-// Initial random profile
-setRandomProfile();
-
-// Auto change every 10s
-setInterval(setRandomProfile, 10000);
+let n=["Neha Rani","Swati Bhabhi","Pooja ji","Anjali Sharma","Riya Patel"],
+i=["https://i.postimg.cc/mknNpBtc/photo-2025-09-15-09-44-31.jpg","https://i.postimg.cc/nzhGyDfm/41a20dabc1c45dc2021c4d18c1b2254b.jpg","https://i.postimg.cc/BZ7gncMq/photo-2025-09-15-09-44-29.jpg","https://i.postimg.cc/8PFbJJ0L/photo-2025-09-15-09-44-27.jpg","https://onlinechat.live/wp-content/uploads/2025/08/dde3064880adfb3b1d92ce8041acafae.jpg","https://onlinechat.live/wp-content/uploads/2025/08/8d008b1c8951b2da29188d5a9ba222b8.jpg","https://i.postimg.cc/8z8q93hL/daa4cd9f0cefc04b7dea0dfc29b1f378.jpg"],
+l=["https://a.com","https://s.com","https://d.com","https://f.com","https://g.com","https://h.com"],
+pI=document.getElementById("profile-img"),pN=document.getElementById("profile-name"),cT=document.getElementById("countdown-text");
+function setProfile(){pN.textContent=n[Math.floor(Math.random()*n.length)];pI.src=i[Math.floor(Math.random()*i.length)]}
+function startCountdown(){setProfile();let s=10,link=l[Math.floor(Math.random()*l.length)];cT.textContent="Redirecting in "+s+"s...";let t=setInterval(()=>{s--;s>0?cT.textContent="Redirecting in "+s+"s...":(clearInterval(t),cT.textContent="Redirecting now...",window.location.href=link)},1e3)}
+setProfile();setInterval(setProfile,1e4);
 </script>
-
